@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monetise resource</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#03040f;color:#F2F5FD;font:14px/1.5 'Lexend',system-ui,sans-serif}
+header{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(5,7,24,.92);border-bottom:1px solid #1c2063;backdrop-filter:blur(8px)}
+header h1{font-size:17px;font-weight:500;margin:0}header span{color:#8f97c9;font-size:12.5px}
+main{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
+figure{margin:0;width:min(900px,100%);text-align:center}img{width:100%;height:auto;border-radius:6px;background:#fff}
+figcaption{color:#8f97c9;font-size:12px;margin-top:4px}
+</style>
+</head>
+<body>
+<header><svg width="30" height="20" viewBox="0 0 100 64" fill="#A8CAFD" aria-hidden="true"><path d="M0 52 L34 0 L60 0 L18 64 L0 64 Z"/><path d="M32 64 L74 0 L100 0 L100 10 L60 64 Z"/><path d="M72 64 L100 21 L100 64 Z"/></svg><h1 id="t">Resource</h1><span id="m"></span></header>
+<main id="pages"></main>
+<script src="js/data.js"></script>
+<script>{
+  const id = location.hash.slice(1); const r = (window.M.RESOURCES || []).find(x => x.id === id);
+  const main = document.getElementById('pages');
+  if (!r || !r.pages) { main.textContent = 'Resource not found.'; }
+  else {
+    document.title = r.title + ' · Monetise'; document.getElementById('t').textContent = r.title;
+    document.getElementById('m').textContent = r.pages + ' pages' + (r.kind === 'docx' ? ' · preview of the Word document' : '');
+    for (let i = 1; i <= r.pages; i++) { const f = document.createElement('figure'); const img = document.createElement('img'); img.loading = i < 3 ? 'eager' : 'lazy'; img.alt = r.title + ', page ' + i; img.src = 'pages/' + r.id + '/p-' + (r.pages >= 10 ? String(i).padStart(2, '0') : i) + '.jpg'; const cap = document.createElement('figcaption'); cap.textContent = 'Page ' + i + ' of ' + r.pages; f.append(img, cap); main.appendChild(f); }
+  }
+}</script>
+</body>
+</html>
